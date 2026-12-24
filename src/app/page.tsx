@@ -69,9 +69,16 @@ export default function Home() {
     saveLines(lines.map((line, i) => (i === index ? { ...line, ...change } : line)));
   }
 
-  return (
+   return (
     <main className="mx-auto max-w-xl p-4">
       <h1 className="text-2xl font-bold">Find out what your AI API should cost</h1>
+
+      {lines.length > 1 && (
+        <p className="mt-4 rounded border p-3 text-xl font-bold">
+          Total savings:{" "}
+          {money(lines.reduce((sum, line) => sum + (analyse(line)?.savings.total ?? 0), 0))} a month
+        </p>
+      )}
 
       {lines.map((line, i) => (
         <fieldset key={i} className="mt-6 space-y-3 border-t pt-4">
