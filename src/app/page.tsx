@@ -40,9 +40,15 @@ function Result({ line }: { line: Line }) {
     <div className="rounded border p-3" aria-live="polite">
       <p>Now: {money(now)} / month</p>
       <p>With {best.id}: {money(final)} / month</p>
-      <p className="text-xl font-bold">
-        Save {money(savings.total)} a month, {money(savings.total * 12)} a year
-      </p>
+            {savings.total < 50 ? (
+        <p className="text-xl font-bold">
+          You&apos;re already efficient. Possible savings are only {money(savings.total)} a month.
+        </p>
+      ) : (
+        <p className="text-xl font-bold">
+          Save {money(savings.total)} a month, {money(savings.total * 12)} a year
+        </p>
+      )}
            <Bar label="Cheaper model" value={savings.model} total={savings.total} />
       <Bar label="Caching" value={savings.caching} total={savings.total} />
       <Bar label="Batch" value={savings.batch} total={savings.total} />
