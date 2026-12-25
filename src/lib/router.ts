@@ -51,7 +51,7 @@ for (const model of sortedModels) {
 
   if (estimatedCost <= remainingBudget) {
     return {
-        provider: String(model.provider),
+        provider: model.provider,
         modelId: model.id,
         reason: "Selected the cheapest suitable model within budget.",
     };

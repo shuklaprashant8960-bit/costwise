@@ -1,0 +1,47 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now()) @onCreate(now())
+  updatedAt    temporal.UpdatedAt
+  apiKeys      ApiKey[]
+  usages       Usage[]
+  budgets      Budget[]
+}
+model ApiKey {
+  id        Int      @id @default(autoincrement())
+  name      String
+  keyHash   String   @unique
+  userId    Int
+  user User @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now()) @onCreate(now())
+}
+
+model Usage {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  user         User     @relation(fields: [userId], references: [id])
+  provider     String
+  model        String
+  inputTokens  Int      @default(0)
+  outputTokens Int      @default(0)
+  cost         Float    @default(0)
+  createdAt    DateTime @default(now()) @onCreate(now())
+}
+
+model Budget {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  monthlyLimit Float
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
